@@ -1,0 +1,641 @@
+<html lang="en" style="background-color: rgb(5, 50, 110) !important; overflow: hidden !important;"><!-- Custom PreHead code is injected here --><!-- Ad Blocker - Load early to prevent Poki SDK initialization --><head><script src="blob:https://rbc27.pages.dev/284eaf6c-9de1-4ccd-b5cc-1425605c0444" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+
+
+
+    <!-- Vercel beta only: session verification, per-tester watermark, Android compositor tick. -->
+    <script src="blob:https://rbc27.pages.dev/ff87deea-b38a-4dac-be8a-ace4e586fad2" defer="" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Mobile fullscreen button, with iPhone Home Screen installation fallback. -->
+    <script src="blob:https://rbc27.pages.dev/5ae5540f-d28b-4a95-a933-cc901300595a" defer="" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Test-build-only online H2H lobby and WebRTC feasibility prototype -->
+    <script src="blob:https://rbc27.pages.dev/bb1c7f1b-0c7e-4487-9978-f918b6ea3bcd" defer="" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <script src="blob:https://rbc27.pages.dev/85c3e30a-c35a-4dfa-8c48-1b1a9d86b502" defer="" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <link rel="manifest" href="/beta/manifest.webmanifest?v=45ee863dfe">
+    <meta name="apple-mobile-web-app-title" content="TFM's RBC 27">
+   
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta charset="utf-8">
+    <!-- Warm all eight crowd image variants before gameplay can draw them. -->
+    <script>
+      (function () {
+        var images = [];
+        window.RBC27CrowdPreloadImages = images;
+        window.RBC27CrowdPreload = Promise.allSettled(
+          Array.from({length:8}, function (_, index) {
+            return new Promise(function (resolve) {
+              var img = new Image();
+              images.push(img);
+              img.onload = function () {
+                if (typeof img.decode === 'function')
+                  img.decode().catch(function () {}).then(resolve);
+                else resolve();
+              };
+              img.onerror = resolve;
+              img.src = '/html5game/crowd/' + (index + 1) + '.png';
+            });
+          })
+        );
+      })();
+    </script>
+    <!-- RBC27 artwork for browser tabs, iPhone home screens and web apps -->
+    <link rel="icon" href="/icons/favicon-32.png?v=c05d89a331" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icons/icon-512.png?v=c05d89a331" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=c05d89a331" sizes="180x180">
+   
+   
+    <meta name="theme-color" content="#000000">
+
+
+    <!-- Builtin injector for disabling cache -->
+    <meta http-equiv="pragma" content="no-cache">
+
+    <!-- Set the title bar of the page -->
+    <title>TFM's RBC 27</title>
+
+    <!-- Custom PreStyle code is injected here -->
+
+
+    <!-- Set the background colour of the document -->
+    <style>
+        body {
+            background: #000;
+            color: #cccccc;
+            margin: 0px;
+            padding: 0px;
+            border: 0px;
+        }
+
+        canvas {
+            image-rendering: pixelated;
+            -webkit-interpolation-mode: nearest-neighbor;
+            -ms-touch-action: none;
+            touch-action: none;
+            margin: 0px;
+            padding: 0px;
+            border: 0px;
+        }
+
+        :-webkit-full-screen #canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        :-webkit-full-screen {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Custom Runner Styles */
+        div.gm4html5_div_class {
+            margin: 0px;
+            padding: 0px;
+            border: 0px;
+        }
+
+        div.gm4html5_login {
+            padding: 20px;
+            position: absolute;
+            border: solid 2px #000000;
+            background-color: #404040;
+            color: #00ff00;
+            border-radius: 15px;
+            box-shadow: #101010 20px 20px 40px;
+        }
+
+        div.gm4html5_cancel_button {
+            float: right;
+        }
+
+        div.gm4html5_login_button {
+            float: left;
+        }
+
+        div.gm4html5_login_header {
+            text-align: center;
+        }
+
+        /* END - Custom Runner Styles */
+        :-webkit-full-screen {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+
+    <!-- Custom PostStyle code is injected here -->
+
+
+    <!-- Builtin injector for injecting flurry analytics code -->
+
+<style id="rbc27-support-style">
+  #rbc27-support { position: fixed; inset: 0; margin: auto; width: min(410px, calc(100% - 32px)); max-height: calc(100% - 32px); max-height: calc(100dvh - 32px); overflow: auto; box-sizing: border-box; padding: 20px; border: 1px solid #8aa9d6; border-radius: 14px; background: #17243a; color: #fff; font: 15px/1.45 system-ui, sans-serif; z-index: 2147483647; box-shadow: 0 12px 48px #0008; }
+  #rbc27-support:not([open]) { display: none; }
+  #rbc27-support::backdrop { background: rgba(5, 12, 24, .80); }
+  #rbc27-support[data-fallback] { box-shadow: 0 0 0 100vmax #050c18dd; }
+  #rbc27-support h2 { margin: 0 0 14px; font-size: 22px; }
+  #rbc27-support section { padding: 12px 0; border-top: 1px solid #405374; }
+  #rbc27-support p { margin: 4px 0 10px; color: #dce6f8; font-size: 13px; }
+  #rbc27-support a, #rbc27-support button { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 8px; text-decoration: none; font: 750 14px/1.3 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+  #rbc27-support .support-kofi { background: #ff6865; color: #190b0b; }
+  #rbc27-support .support-discord { background: #5865f2; color: #fff; }
+  #rbc27-support button { margin-top: 8px; background: #2e4565; color: #fff; border: 1px solid #8aa9d6; }
+  #rbc27-support a:focus-visible, #rbc27-support button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (max-height: 420px) { #rbc27-support { padding: 12px; } #rbc27-support h2 { margin-bottom: 6px; font-size: 18px; } #rbc27-support section { padding: 6px 0; } #rbc27-support p { margin: 2px 0 5px; } }
+</style>
+<style>@font-face{font-family:RBCByte;src:url('/html5game/ByteBounce.ttf') format('truetype');font-display:swap}
+@font-face{font-family:RBCPixel;src:url('/html5game/PixelPurl.ttf') format('truetype');font-display:swap}
+@font-face{font-family:RBCOperator8;src:url('/beta/PixelOperator8-Bold.woff2') format('woff2');font-display:swap}
+#rbc-h2h-root{position:fixed;z-index:100000;inset:0;overflow:auto;background:#0b3069;color:white;font-family:RBCOperator8,monospace;display:none;overscroll-behavior:contain}
+#rbc-h2h-root *{box-sizing:border-box}
+#rbc-h2h-root .panel{width:min(1100px,96vw);min-height:min(94dvh,570px);margin:3dvh auto;padding:clamp(12px,2.5vw,26px);text-align:center;display:flex;flex-direction:column;gap:14px}
+#rbc-h2h-root h1{font:clamp(26px,5vw,65px) RBCOperator8,monospace;line-height:1.02;margin:2px 0 10px;text-transform:uppercase}
+#rbc-h2h-root h2{font:clamp(22px,3vw,40px) RBCOperator8,monospace;margin:2px 0}
+#rbc-h2h-root p{font:clamp(14px,1.8vw,22px) RBCOperator8,monospace;margin:4px 0}
+#rbc-h2h-root .h2h-btn,#rbc-h2h-root select,#rbc-h2h-root input{font:clamp(16px,2vw,24px) RBCOperator8,monospace;border:4px solid white;color:#fff;background:#0b3069;box-shadow:5px 5px #202632;min-height:49px;padding:7px 15px;border-radius:0}
+#rbc-h2h-root .h2h-btn{cursor:pointer;text-align:center}
+#rbc-h2h-root .h2h-btn:active{transform:translate(3px,3px);box-shadow:2px 2px #202632}
+#rbc-h2h-root .h2h-btn:disabled{opacity:.5;cursor:default}
+#rbc-h2h-root input{letter-spacing:4px;text-align:center;width:min(230px,90%)}
+#rbc-h2h-root select{font-size:17px;max-width:100%;width:100%;background:#0c3772}
+#rbc-h2h-root .stack{display:flex;flex-direction:column;gap:15px;align-items:center;margin:auto;width:min(420px,100%)}
+#rbc-h2h-root .stack .h2h-btn{width:100%;font-size:clamp(19px,3vw,30px)}
+#rbc-h2h-root .h2h-menu-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px) minmax(0,1fr);gap:22px;align-items:center;width:100%;margin:auto 0}
+#rbc-h2h-root .h2h-menu-layout .stack{margin:0;width:100%}
+#rbc-h2h-root .h2h-identity{display:flex;flex-direction:column;gap:9px;min-width:0;width:min(260px,100%);text-align:left;justify-self:start}
+#rbc-h2h-root .h2h-identity label{font:clamp(16px,1.7vw,21px) RBCOperator8,monospace}
+#rbc-h2h-root .h2h-identity input{width:100%;font-size:clamp(15px,1.7vw,20px);letter-spacing:1px;text-align:left;min-width:0}
+#rbc-h2h-root .h2h-identity input[aria-invalid=true]{border-color:#ffb8b8}
+#rbc-h2h-root .h2h-identity p{font-size:12px;line-height:1.35;text-align:left}
+#rbc-h2h-root .h2h-muted{font-size:16px;opacity:.8}
+#rbc-h2h-root .h2h-leaderboard-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+#rbc-h2h-root .h2h-leaderboard-header .h2h-btn{justify-self:start;min-height:42px;padding:5px 9px;font-size:clamp(12px,1.8vw,20px)}
+#rbc-h2h-root .h2h-leaderboard-header h1{font-size:clamp(20px,4vw,46px);margin:0}
+#rbc-h2h-root .h2h-leaderboard{border-collapse:collapse;table-layout:fixed;width:min(850px,100%);margin:0 auto;font-size:clamp(12px,2vw,23px);font-variant-numeric:tabular-nums}
+#rbc-h2h-root .h2h-leaderboard th,#rbc-h2h-root .h2h-leaderboard td{border-bottom:2px solid #aac7ed;padding:10px 5px;overflow-wrap:anywhere;text-align:center}
+#rbc-h2h-root .h2h-leaderboard th:first-child,#rbc-h2h-root .h2h-leaderboard td:first-child{text-align:left;width:48%}
+#rbc-h2h-root .h2h-leaderboard th:nth-child(2){width:22%}
+#rbc-h2h-root .h2h-leaderboard th{background:#174783}
+#rbc-h2h-root .h2h-error{min-height:25px;color:#ffd2a7;font-size:18px}
+#rbc-h2h-root .h2h-row{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap}
+#rbc-h2h-root .h2h-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,.8fr) minmax(0,1fr);gap:16px;align-items:start;flex:1}
+#rbc-h2h-root .h2h-team{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
+#rbc-h2h-root .h2h-team img{height:clamp(45px,7vw,80px);width:clamp(45px,7vw,80px);object-fit:contain;image-rendering:pixelated}
+#rbc-h2h-root .h2h-uniform-preview{width:105px;height:140px;image-rendering:pixelated;visibility:hidden;object-fit:contain}
+#rbc-h2h-root .h2h-preview-slot{height:140px;display:grid;place-items:center}
+#rbc-h2h-root .h2h-team strong{font-size:clamp(20px,3vw,34px);white-space:normal}
+#rbc-h2h-root .h2h-filter-row{width:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}
+#rbc-h2h-root .h2h-filter-row label{min-width:0;display:flex;flex-direction:column;gap:4px;font:14px RBCOperator8,monospace}
+#rbc-h2h-root .h2h-filter-row select{font-size:clamp(12px,1.4vw,17px);padding:6px;min-height:43px;min-width:0}
+#rbc-h2h-root .h2h-match-code{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font:clamp(16px,1.7vw,22px) RBCOperator8,monospace}
+#rbc-h2h-root .h2h-code-value{font:clamp(23px,2.7vw,35px) RBCOperator8,monospace;letter-spacing:2px;color:#fff;background:#174783;border:2px solid #fff;padding:8px 12px;user-select:all}
+#rbc-h2h-root .h2h-settings{border:3px solid white;padding:15px;display:flex;flex-direction:column;gap:12px}
+#rbc-h2h-root .h2h-settings label{font-size:18px}
+#rbc-h2h-root .h2h-settings select{width:100%}
+#rbc-h2h-root .h2h-final-teams{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,36px);width:min(820px,100%);margin:15px auto}
+#rbc-h2h-root .h2h-final-team{border:3px solid white;padding:clamp(10px,2vw,22px);display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0}
+#rbc-h2h-root .h2h-final-team img{height:clamp(58px,10vw,98px);width:clamp(58px,10vw,98px);object-fit:contain;image-rendering:pixelated}
+#rbc-h2h-root .h2h-final-team strong{font-size:clamp(14px,2.7vw,26px);overflow-wrap:anywhere}
+#rbc-h2h-root .h2h-final-score{font-size:clamp(52px,11vw,95px);line-height:1}
+#rbc-h2h-root .h2h-final-periods{border-collapse:collapse;margin:4px auto 18px;width:min(790px,100%);font-size:clamp(11px,1.8vw,18px)}
+#rbc-h2h-root .h2h-final-periods th,#rbc-h2h-root .h2h-final-periods td{padding:8px 5px;border-bottom:2px solid #aac7ed;text-align:center}
+#rbc-h2h-root .h2h-final-periods th:first-child,#rbc-h2h-root .h2h-final-periods td:first-child{text-align:left}
+#rbc-h2h-root .h2h-final-periods th:last-child,#rbc-h2h-root .h2h-final-periods td:last-child{font-weight:bold}
+@media(max-width:840px){#rbc-h2h-root .h2h-menu-layout{display:flex;flex-direction:column;gap:18px}#rbc-h2h-root .h2h-menu-layout>span{display:none}#rbc-h2h-root .h2h-menu-layout .stack{width:min(420px,100%)}#rbc-h2h-root .h2h-identity{width:min(420px,100%);align-self:center}}
+@media(max-width:640px){#rbc-h2h-root .h2h-columns{grid-template-columns:1fr 1fr}#rbc-h2h-root .h2h-settings{grid-column:1/3;grid-row:2}#rbc-h2h-root .panel{gap:9px}#rbc-h2h-root .h2h-team img{height:54px;width:54px}#rbc-h2h-root .h2h-uniform-preview{width:82px;height:110px}#rbc-h2h-root .h2h-preview-slot{height:110px}}</style></head>
+
+<!-- Custom PostHead code is injected here -->
+
+
+<!-- Custom PreBody code is injected here -->
+
+
+<body style="background-color: rgb(5, 50, 110) !important; overflow: hidden !important;">
+    <div class="gm4html5_div_class" id="gm4html5_div_id" style="background-color: rgb(5, 50, 110) !important;">
+
+        <!-- Builtin injector for splash screen -->
+        <img src="html5game/splash.png" id="GM4HTML5_loadingscreen" alt="GameMaker:HTML5 loading screen" style="display:none;">
+
+        <!-- Create the canvas element the game draws to -->
+        <canvas id="canvas" width="1616" height="909" style="position: fixed !important; inset: 1px auto auto 152px !important; transform: none !important; touch-action: none; margin: 0px !important; max-width: none !important; max-height: none !important; width: 1616px !important; height: 909px !important; image-rendering: pixelated !important;">
+            <p>Your browser doesn't support HTML5 canvas.</p>
+        </canvas>
+    </div>
+
+    <!-- Run the game code --><script>window.RBC27PackedEngineURLs=Object.freeze({"uph_poki.js":"blob:https://rbc27.pages.dev/deb93dbd-8bca-4e22-a690-1ab8db61e3ad","sound/worklets/audio-worklet.js":"blob:https://rbc27.pages.dev/7ee3b924-ce52-404b-8845-c80fa28b28dc"});</script>
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/723ae4f1-a166-4745-a38b-8dffa08b65ee" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Native-resolution framebuffer, nearest sampling, native camera tracking and aspect-preserving menus. -->
+    <script>
+(function(){
+"use strict";
+var W=480,H=270,oldCamera=gml_Script_s_create_camera,oldBackdrop=rb_fullframe_backdrop_color,lastLayout="";
+var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||"")||(/Macintosh/i.test(navigator.userAgent||"")&&navigator.maxTouchPoints>1);
+var ipad=/iPad/i.test(navigator.userAgent||"")||(/Macintosh/i.test(navigator.userAgent||"")&&navigator.maxTouchPoints>1);
+// iPad Safari and installed web apps can resize the visual viewport without
+// updating the layout viewport at the same moment. Use the same geometry
+// for the canvas, GUI and camera; keep the full device-resolution backing.
+function viewportBox(gameplay){
+  var box={width:Math.max(1,window.innerWidth),height:Math.max(1,window.innerHeight),left:0,top:0};
+  var vv=gameplay&&window.visualViewport;
+  if(vv&&Math.abs((vv.scale||1)-1)<.01&&vv.width>0&&vv.height>0){
+    box.width=vv.width;box.height=vv.height;
+    box.left=Number(vv.offsetLeft)||0;box.top=Number(vv.offsetTop)||0;
+  }
+  return box;
+}
+function viewportFit(gameplay){
+  var v=viewportBox(gameplay),f=fit(v.width,v.height,window.devicePixelRatio,gameplay);
+  f.left+=v.left;f.top+=v.top;return f;
+}
+function matchRoom(){try{return yyfequal(g_pBuiltIn.get_current_room(),YYASSET_REF(0x03000011));}catch(_){return false;}}
+function fit(vw,vh,dpr,gameplay){
+  vw=Math.max(1,vw);vh=Math.max(1,vh);dpr=Math.max(1,dpr||1);
+  var k=Math.min(vw/W,vh/H),w=gameplay?vw:W*k,h=gameplay?vh:H*k;
+  var pw=Math.max(1,Math.round(w*dpr)),ph=Math.max(1,Math.round(h*dpr));
+  // Keep the menu exactly 16:9 even in the physical framebuffer.
+  if(!gameplay&&Math.min(pw/16,ph/9)>=1){
+    var n=Math.floor(Math.min(pw/16,ph/9));pw=16*n;ph=9*n;
+    w=pw/dpr;h=ph/dpr;
+  }
+  var aspect=pw/ph,gw=gameplay&&aspect>W/H?Math.round(H*aspect):W,
+    gh=gameplay&&aspect<W/H?Math.round(W/aspect):H;
+  return {width:w,height:h,left:(vw-w)/2,top:(vh-h)/2,physicalScale:ph/gh,
+    renderWidth:pw,renderHeight:ph,guiWidth:gw,guiHeight:gh,aspect:aspect};
+}
+function backdrop(){
+  if(typeof global!=="undefined"&&global){
+    var c=Number(global.gmlc_background);
+    if(Number.isFinite(c)&&c>=0&&c<=0xffffff)return "rgb("+(c&255)+","+((c>>>8)&255)+","+((c>>>16)&255)+")";
+  }
+  var fallback=oldBackdrop();
+  return !fallback||fallback==="#000"||fallback==="#000000"?"#2c68ff":fallback;
+}
+function set(node,key,value){
+  if(node&&(node.style.getPropertyValue(key)!==value||node.style.getPropertyPriority(key)!=="important"))
+    node.style.setProperty(key,value,"important");
+}
+function applyFrame(){
+  if(window.RBC27NativeNameEditor&&window.RBC27NativeNameEditor.active)return;
+  var el=document.getElementById("canvas");
+  if(!el)return;
+  var gameplay=matchRoom(),f=viewportFit(gameplay),bg=backdrop();
+  var rw=f.renderWidth,rh=f.renderHeight,gw=f.guiWidth,gh=f.guiHeight,layout=[gameplay,rw,rh,gw,gh,f.width,f.height,f.left,f.top,bg].join(":");
+  set(document.documentElement,"background-color",bg);set(document.body,"background-color",bg);
+  set(document.getElementById("gm4html5_div_id"),"background-color",bg);
+  set(document.documentElement,"overflow","hidden");set(document.body,"overflow","hidden");
+  set(el,"position","fixed");set(el,"left",f.left+"px");set(el,"top",f.top+"px");
+  set(el,"right","auto");set(el,"bottom","auto");set(el,"margin","0px");set(el,"transform","none");
+  set(el,"max-width","none");set(el,"max-height","none");set(el,"width",f.width+"px");set(el,"height",f.height+"px");
+  set(el,"image-rendering","pixelated");
+  if(typeof canvas==="undefined"||!canvas||typeof g_pBuiltIn==="undefined"||!g_pBuiltIn)return;
+  var resized=canvas.width!==rw||canvas.height!==rh;
+  if(resized)window_set_size(rw,rh);
+  if(g_pBuiltIn.view_wport&&g_pBuiltIn.view_hport){
+    if(gameplay)g_pBuiltIn.view_visible[0]=true;
+    g_pBuiltIn.view_xport[0]=0;g_pBuiltIn.view_yport[0]=0;
+    g_pBuiltIn.view_wport[0]=rw;g_pBuiltIn.view_hport[0]=rh;
+  }
+  if(display_get_gui_width()!==gw||display_get_gui_height()!==gh)display_set_gui_size(gw,gh);
+  var s=g_pBuiltIn.application_surface;
+  var surfaceChanged=surface_exists(s)&&(surface_get_width(s)!==rw||surface_get_height(s)!==rh);
+  if(surfaceChanged)surface_resize(s,rw,rh);
+  // Canvas resize resets 2D context state; explicitly restore nearest filtering.
+  if(resized||surfaceChanged||layout!==lastLayout)nearestTextures();
+  if(gameplay&&(resized||surfaceChanged||layout!==lastLayout)){
+    var cameras=GetWithArray(YYASSET_REF(0x00000063));
+    for(var i in cameras){
+      if(!Object.prototype.hasOwnProperty.call(cameras,i)||!cameras[i])continue;
+      cameras[i].gmlaspect_ratio=f.aspect;cameras[i].gmlview_width=gw;cameras[i].gmlview_height=gh;
+      cameras[i].gmlmax_window_scale=f.physicalScale;
+      cameras[i].alarm=__yy_gml_array_check(cameras[i].alarm,2334367499);cameras[i].alarm[__yy_gml_array_check_index_set(0)]=1;
+    }
+    var cam=g_pBuiltIn.view_camera&&g_pBuiltIn.view_camera[0];
+    if(cam!=null&&cam>=0){
+      var cw=camera_get_view_width(cam),ch=camera_get_view_height(cam);
+      if(cw>0&&ch>0&&Math.abs(cw/ch-f.aspect)>1e-6)camera_set_view_size(cam,cw,ch);
+    }
+  }
+  // Refresh the same bounds and scale used by native mouse/touch projection.
+  if((resized||layout!==lastLayout)&&typeof _ag==="function"&&typeof _bg!=="undefined"&&_bg){
+    _ag(canvas,_bg);_In1=_bg.top;_Jn1=_bg.left;_Kn1=_bg.right;_Ln1=_bg.bottom;
+  }
+  lastLayout=layout;
+}
+// GameMaker's GUI input helpers historically assumed CSS and backing
+// pixels were identical. The centered pixel canvas deliberately separates them.
+function project(clientX,clientY,rect,width,height){
+  return {x:(clientX-rect.left)*width/rect.width,y:(clientY-rect.top)*height/rect.height};
+}
+function guiPoint(device){
+  device=yyGetInt32(device);
+  var rect=canvas.getBoundingClientRect();
+  var raw=device===0?{x:_vg,y:_wg}:(_yg[device]||{x:0,y:0});
+  return project(raw.x,raw.y,rect,display_get_gui_width(),display_get_gui_height());
+}
+device_mouse_x_to_gui=function(device){return Math.floor(guiPoint(device).x);};
+device_mouse_y_to_gui=function(device){return Math.floor(guiPoint(device).y);};
+// Keep the engine's render-space window dimensions intact, but record the
+// exact fractional CSS scale for world/camera input (not rounded clientWidth).
+var originalBounds=_ag;
+_ag=function(el,bounds){
+  originalBounds(el,bounds);
+  var rect=el.getBoundingClientRect();
+  bounds.scaleX=rect.width/el.width||1;
+  bounds.scaleY=rect.height/el.height||1;
+};
+// Secondary touch devices also need backing coordinates for view hit tests.
+// Keep raw browser coordinates for the native camera unprojection itself.
+_2g.prototype._4g=function(x,y){
+  if(_t3&&canvas){
+    var views=_t3._6g?_t3._8g:_7g;
+    _ag(canvas,_bg);
+    var bx=(x-_bg.left)/_bg.scaleX,by=(y-_bg.top)/_bg.scaleY;
+    for(var i=0;i<views.length;i++){
+      var v=views[i];
+      if(v&&v.visible&&bx>=v._cg&&bx<v._dg&&by>=v._eg&&by<v._fg){
+        this.x=v._gg(x,y);this.y=v._hg(x,y);return;
+      }
+    }
+    this.x=bx;this.y=by;return;
+  }
+  this.x=x;this.y=y;
+};
+// Virtual controls also used the backing width for CSS-space touches.
+// Retain their original key/button handling, using the visible dimensions
+// only during that specific input routine, before the IO manager is created.
+var originalVirtualKeys=_0e3;
+_0e3=function(){
+  if(!canvas)return originalVirtualKeys.apply(this,arguments);
+  var rect=canvas.getBoundingClientRect(),width=window_get_width,height=window_get_height;
+  if(!(rect.width>0&&rect.height>0))return originalVirtualKeys.apply(this,arguments);
+  window_get_width=function(){return rect.width;};
+  window_get_height=function(){return rect.height;};
+  try{return originalVirtualKeys.apply(this,arguments);}
+  finally{window_get_width=width;window_get_height=height;}
+};
+// Make the engine itself use nearest-neighbor sampling. CSS cannot undo
+// interpolation or loss of detail that has already happened in the framebuffer.
+function nearestTextures(){
+  if(typeof _e8!=="undefined"&&_e8&&typeof gpu_set_texfilter==="function"){
+    gpu_set_texfilter(false);
+  }else if(typeof _1a!=="undefined"&&_1a&&typeof _H63==="function"){
+    _x63=false;_H63(_1a,false);
+  }
+}
+// The engine rebinds GPU APIs during initialization; use its actual per-context
+// 2D smoothing helper as well (including newly allocated surfaces).
+if(typeof _H63==="function"){
+  var nativeSmoothing=_H63;
+  _H63=function(ctx,enabled){return nativeSmoothing(ctx,false);};
+}
+// Preserve the native continuous ball tracking, camera translation and zoom.
+// Only adapt the world-view aspect to the framebuffer, never its height.
+var nativeCameraSize=camera_set_view_size;
+camera_set_view_size=function(cam,w,h){
+  if(matchRoom()&&g_pBuiltIn.view_camera&&cam===g_pBuiltIn.view_camera[0]&&w>0&&h>0){
+    var f=viewportFit(true);
+    // Keep the view inside the 2600x540 match room even at tall or ultrawide aspect ratios.
+    var roomW=Number(g_pBuiltIn.room_width)||2600,roomH=Number(g_pBuiltIn.room_height)||540;
+    h=Math.min(h,roomH,roomW/f.aspect);
+    w=h*f.aspect;
+  }
+  return nativeCameraSize.call(this,cam,w,h);
+};
+rb_fullframe_styles=applyFrame;
+gml_Script_scale_canvas=function(){applyFrame();};
+gml_Script_s_update_poki_scaling=function(){if(typeof global!=="undefined"&&global&&yyGetBool(global.gmlbrowser))applyFrame();};
+gml_Script_s_create_camera=function(_inst,_other){
+  if(!yyGetBool(global.gmlbrowser))return oldCamera.apply(this,arguments);
+  var f=viewportFit(matchRoom());
+  var cameras=GetWithArray(YYASSET_REF(0x00000063));
+  for(var i in cameras){
+    if(!Object.prototype.hasOwnProperty.call(cameras,i)||!cameras[i])continue;
+    var cam=cameras[i];
+    surface_depth_disable(true);
+    // Keep native zoom/tracking and HUD reposition alarms; normalize camera aspect.
+    cam.gmldisplay_width=display_get_width();cam.gmldisplay_height=display_get_height();
+    if(!(cam.gmlzoom>0))cam.gmlzoom=2;cam.gmlaspect_ratio=f.aspect;cam.gmlview_width=f.guiWidth;cam.gmlview_height=f.guiHeight;cam.gmlmax_window_scale=f.physicalScale;
+    cam.alarm=__yy_gml_array_check(cam.alarm,2334367499);cam.alarm[__yy_gml_array_check_index_set(0)]=1;
+  }
+  applyFrame();
+};
+// Coalesce Safari toolbar, fullscreen and rotation notifications. Do not
+// resize on a timer, or alter the normal continuous gameplay camera.
+{
+  var pendingViewport=false;
+  function refreshViewport(){
+    if(pendingViewport)return;
+    pendingViewport=true;
+    window.requestAnimationFrame(function(){
+      pendingViewport=false;
+      if(typeof canvas!=="undefined"&&canvas&&typeof g_pBuiltIn!=="undefined"&&g_pBuiltIn&&!(window.RBC27NativeNameEditor&&window.RBC27NativeNameEditor.active))applyFrame();
+    });
+  }
+  window.addEventListener("resize",refreshViewport);
+  window.addEventListener("orientationchange",refreshViewport);
+  window.addEventListener("pageshow",refreshViewport);
+  document.addEventListener("fullscreenchange",refreshViewport);
+  document.addEventListener("webkitfullscreenchange",refreshViewport);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize",refreshViewport);
+    window.visualViewport.addEventListener("scroll",refreshViewport);
+  }
+}
+window.RBC27Display={fit:fit,project:project,status:function(){
+  var el=document.getElementById("canvas"),r=el.getBoundingClientRect();
+  return {mode:matchRoom()?"gameplay":"menu",backing:[el.width,el.height],css:[r.width,r.height],offset:[r.left,r.top],viewport:viewportBox(matchRoom()),dpr:window.devicePixelRatio||1,aspect:r.width/r.height,gui:[display_get_gui_width(),display_get_gui_height()],camera:matchRoom()?{width:camera_get_view_width(g_pBuiltIn.view_camera[0]),height:camera_get_view_height(g_pBuiltIn.view_camera[0])}:null};
+}};
+if(mobile){
+  var style=document.createElement("style");
+  style.textContent="#rbc27-landscape-only{display:none;position:fixed;inset:0;z-index:2147483644;background:#2c68ff;color:white;place-items:center;text-align:center;padding:24px;font:700 18px system-ui,sans-serif;touch-action:none}@media(orientation:portrait){#rbc27-landscape-only{display:grid}#canvas{visibility:hidden!important}}";
+  document.head.appendChild(style);
+  var cover=document.createElement("div");
+  cover.id="rbc27-landscape-only";cover.textContent="Rotate your phone to landscape to play TFM's RBC 27.";
+  document.body.appendChild(cover);
+  ["pointerdown","pointerup","pointermove","touchstart","touchend","touchmove","mousedown","mouseup","click"].forEach(function(type){
+    document.addEventListener(type,function(e){if(e.target===cover)e.stopImmediatePropagation();},true);
+  });
+  function lock(){
+    var o=screen.orientation;if(!o||typeof o.lock!=="function")return;
+    try{Promise.resolve(o.lock("landscape-primary")).catch(function(){});}catch(_){}
+  }
+  function installed(){return navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches;}
+  function fullscreenLock(){if(document.fullscreenElement||document.webkitFullscreenElement||installed())lock();}
+  document.addEventListener("fullscreenchange",fullscreenLock);
+  document.addEventListener("webkitfullscreenchange",fullscreenLock);
+  document.addEventListener("click",function(){if(installed())lock();},{once:true});
+  if(installed())lock();
+}
+})();
+    </script>
+    <!-- Restore Android no-touch frame pacing before GameMaker_Init. -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/8096afc7-79e4-45e3-8ad6-62ec32d64f22" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Fix 3OT+ shootout possession counting before GameMaker initializes -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/52952c8d-818a-466e-a40d-5e97055d564a" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Restore selected-team Year 1 roster/NIL and use the 2026 calendar -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/6ccf3a12-376e-4e25-a3ac-6ffa576f0761" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Third GameMaker subdivision: D2 custom data and rankings -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/e7bf7a42-6672-443e-8144-93f4f2759824" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Native FBS/FCS/D2 team selection and league navigation -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/a2014247-93ef-44c6-ab8a-aabd84751b59" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Division II regional automatic bids, at-large seeds and final four -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/1c7e6c10-545c-457a-99ee-14e1c179b233" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/a7fb2a02-b6f1-410a-abe4-41e5be8c0256" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Team selection: native clickable buttons with lookup.csv artwork overlay -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/33b6e7e5-cb4c-4d4c-bdc2-85c200550b25" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Division-specific schedule rankings and native prematch team-logo backdrops -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/1552305b-2723-4e5e-b59f-45b18c2e6d3c" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Procedural 22/28-person rosters, defensive roles and ratings -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/559722e6-ec33-4d2d-99ff-24fca31d87e7" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/7305521f-c4f3-457b-a78e-5d2c6b81fcb4" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Shared CPU/user defensive presets and coverage behavior -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/837945ed-1e3b-47b8-9cf4-910fde87d6fc" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Fixed 11-player offense, hash-aware formations, and pass AI -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/2957cfc7-6758-4ada-b1fc-8cdae46ce100" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Faster CPU pass trajectory queries on live defense, same game physics -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/45f5b991-c71e-4225-a336-79276fbac359" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Targeted stock kickoff pursuit and PAT/FG rush AI fixes -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/c3d224ac-43bd-4e50-83cf-5af592514a11" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Start kicking-team coverage on kick release, before the catch -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/13f33f82-7c1a-410d-ac2e-c561c3e20e74" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/2699f437-2c9d-4f74-8dc1-cf8f49a12935" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Equal-footing difficulty rules and per-attribute live-play balancing -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/ddf9d7c0-70bf-446a-a2c0-17930386341e" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Register corrected Y-depth ordering before GameMaker_Init() -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/76d7ee22-41f9-4cd3-9744-7e852f88c03c" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Helmet overlays: register renderer hooks before GameMaker_Init() -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/09609dda-0dfc-4342-bb62-aec5a56841b8" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- FBS conference windows and rivalries, loaded before the scheduler -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/20d70a03-a5c1-4b5d-9da4-62ea68006afa" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Dynamic season scheduler hooks into GameMaker before initialization -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/cb89abd3-fc02-4cdf-b5f7-0cf81f007fb8" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- D2 football schedules and the annual FCS showcase series -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/56092300-4b6f-4a2f-ae15-be66dd03eb6d" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script>
+    <!-- Install online hooks after every native gameplay/scoreboard patch. -->
+    <script type="text/javascript" src="blob:https://rbc27.pages.dev/9e4e2393-09cd-4223-998d-4358a034b94d" onload="URL.revokeObjectURL(this.src)" onerror="URL.revokeObjectURL(this.src)"></script><div id="rbc-h2h-announcement" role="status" style="position: fixed; top: 13%; left: 50%; transform: translateX(-50%); z-index: 99990; display: none; max-width: 90vw; padding: 5px 12px; background: rgba(8, 25, 53, 0.77); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 3px; color: rgb(255, 255, 255); font: clamp(10px, 1.35vw, 14px) RBCPixel, monospace; text-align: center; white-space: nowrap; pointer-events: none; text-shadow: rgb(19, 33, 63) 1px 1px;"></div><div id="rbc-h2h-pause" role="dialog" aria-label="Online game paused" style="position: fixed; inset: 0px; z-index: 99999; display: none; align-items: center; justify-content: center; background: rgba(7, 16, 39, 0.91); color: white; font-family: RBCOperator8, monospace; text-align: center; pointer-events: auto;"><div style="padding:22px;display:flex;flex-direction:column;align-items:center;gap:18px"><h2 style="font:clamp(27px,5vw,52px) RBCByte,monospace;margin:0">GAME PAUSED</h2><button id="rbc-h2h-quit-game" type="button" style="font:clamp(19px,3vw,29px) RBCByte,monospace;background:#86182c;color:white;border:4px solid white;padding:12px 27px;cursor:pointer">QUIT GAME</button><p style="font:17px RBCPixel,monospace;margin:0">TAP OUTSIDE TO RESUME</p></div></div><div id="rbc-h2h-loading" role="status" style="position: fixed; inset: 0px; z-index: 100001; display: none; align-items: center; justify-content: center; background: rgb(11, 48, 105); color: rgb(255, 255, 255); text-align: center; font-family: RBCOperator8, monospace; pointer-events: auto;"><div style="padding:24px"><h2 style="font:clamp(25px,4vw,42px) RBCByte,monospace">LOADING ONLINE MATCH</h2><p id="rbc-h2h-loading-status" style="font:16px RBCPixel,monospace">Preparing the field and both players...</p><button type="button" id="rbc-h2h-loading-quit" style="font:19px RBCByte,monospace;padding:12px 20px;border:3px solid white;background:#86182c;color:white">QUIT MATCH</button></div></div>
+
+
+
+    <!-- Builtin injector for injecting runner path -->
+
+
+    <!-- NO POKI -->
+    <!-- <script>window.onload = GameMaker_Init;</script> -->
+
+    <!-- YES POKI -->
+    <!-- Poki start -->
+<!-- Local build: initialize the game without Poki -->
+
+<!-- Local build: bypass Poki advertising while preserving startup APIs -->
+<script>
+(function () {
+const sdk = window.PokiSDK || {};
+
+// The game calls this during startup, so it must remain available.
+sdk.getURLParam = sdk.getURLParam || function () {
+return "";
+};
+
+sdk.getLanguage = sdk.getLanguage || function () {
+return "en";
+};
+
+sdk.init = sdk.init || function () {
+return Promise.resolve();
+};
+
+sdk.commercialBreak = function () {
+return Promise.resolve(false);
+};
+
+sdk.rewardedBreak = function () {
+return Promise.resolve(false);
+};
+
+sdk.gameplayStart = sdk.gameplayStart || function () {};
+sdk.gameplayStop = sdk.gameplayStop || function () {};
+sdk.gameLoadingStart = sdk.gameLoadingStart || function () {};
+sdk.gameLoadingProgress = sdk.gameLoadingProgress || function () {};
+sdk.gameLoadingFinished = sdk.gameLoadingFinished || function () {};
+sdk.happyTime = sdk.happyTime || function () {};
+sdk.captureError = sdk.captureError || function () {};
+sdk.customEvent = sdk.customEvent || function () {};
+
+window.PokiSDK = sdk;
+window.PokiSDK_OK = false;
+
+window.addEventListener("load", function () {
+let gameStarted = false;
+            const startGame = () => {
+                if (gameStarted) return;
+                gameStarted = true;
+                // Warm the crowd before GameMaker creates match sprites.
+                // Fall back after two seconds if a mobile request hangs.
+                const warmup = Promise.allSettled([
+                    window.RBC27CrowdPreload || Promise.resolve(),
+                    window.RBC27LogoPreload || Promise.resolve(),
+                    window.RBC27CommunityRosterPreload || Promise.resolve()
+                ]);
+                const safeWarmup = Promise.race([warmup,
+                    new Promise(resolve => setTimeout(resolve, 25000))]);
+                const initialize = () => {
+                    GameMaker_Init();
+                    const scorebugMod = document.createElement("script");
+                    scorebugMod.src = "blob:https://rbc27.pages.dev/0f856514-2a77-4113-a8ea-72e4dbe33ea7";
+                    scorebugMod.onload = () => { URL.revokeObjectURL(scorebugMod.src); console.log("[Scorebug] Loaded."); };
+                    scorebugMod.onerror = () => { URL.revokeObjectURL(scorebugMod.src); console.error("[Scorebug] Failed."); };
+                    document.body.appendChild(scorebugMod);
+                };
+                Promise.all([safeWarmup, window.RBC27SupportReady]).then(initialize);
+            };
+
+// Install the field matchup listener before GameMaker can log the
+// opening matchup; its script buffers messages while assets initialize.
+const fieldMod = document.createElement("script");
+fieldMod.src = "blob:https://rbc27.pages.dev/4935457e-e948-479c-a76a-9fe68417a18a";
+fieldMod.onload = () => { URL.revokeObjectURL(fieldMod.src);
+console.log("[Field] Mod script loaded.");
+startGame();
+};
+fieldMod.onerror = () => { URL.revokeObjectURL(fieldMod.src);
+console.error("[Field] Could not load field-switcher.js");
+startGame();
+};
+document.body.appendChild(fieldMod);
+});
+})();
+</script>
+
+    <!-- Poki end -->
+
+    <!-- Builtin injector for injecting google analytics code -->
+
+
+
+<script>(() => {
+  const panel = document.getElementById("rbc27-support");
+  let continueStartup;
+  window.RBC27SupportReady = new Promise(resolve => { continueStartup = resolve; });
+  const close = panel.querySelector("button");
+  let dismissed = false;
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    panel.remove();
+    continueStartup();
+  }
+  close.addEventListener("click", dismiss);
+  panel.addEventListener("cancel", event => event.preventDefault());
+  for (const type of ["pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "mouseup", "click", "keydown", "keyup"]) {
+    panel.addEventListener(type, event => event.stopPropagation());
+  }
+  try { panel.showModal(); }
+  catch (_) { panel.setAttribute("open", ""); panel.setAttribute("data-fallback", ""); }
+  close.focus();
+})();</script>
+
+
+
+
+
+<div id="rbc-h2h-root" role="dialog" aria-modal="true" aria-label="RBC27 online multiplayer"></div><script src="blob:https://rbc27.pages.dev/4935457e-e948-479c-a76a-9fe68417a18a"></script><script src="blob:https://rbc27.pages.dev/0f856514-2a77-4113-a8ea-72e4dbe33ea7"></script><canvas width="960" height="84" id="rbc-scorebug" style="position: fixed; left: 0px; top: 0px; width: 0px; height: 0px; z-index: 2147483646; pointer-events: none; display: none; user-select: none; image-rendering: pixelated;"></canvas><script src="blob:https://rbc27.pages.dev/deb93dbd-8bca-4e22-a690-1ab8db61e3ad" type="text/javascript"></script></body><!-- Custom PostBody code is injected here --></html>
